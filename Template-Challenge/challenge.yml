@@ -1,0 +1,34 @@
+name: "Buffer Overflow"
+category: Binary Exploitation
+description: |-
+  Description blabla
+
+  author: {Name Author}
+
+  <a href="http://{ip_chall}:123123/">http://{ip_chall}:123123/</a>
+
+connection_info: nc {ip_chall} 123123
+
+##### DON'T CHANGE
+value: {initial_point}
+type: dynamic
+extra:
+    initial: {initial_point}
+    decay: {decay_point}
+    minimum: 100
+##### DON'T CHANGE
+
+flags:
+  - {flag_format}
+
+tags:
+  - easy
+  - medium
+  - hard
+
+files:
+  - dist/chall.zip
+
+state: hidden
+
+version: "0.1"
