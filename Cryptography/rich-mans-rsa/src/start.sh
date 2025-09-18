@@ -1,3 +1,3 @@
-#!/bin/bash
-
-sudo docker compose up --build --force-recreate -d
+#!/usr/bin/env bash
+set -euo pipefail
+docker compose up --build --force-recreate -d
