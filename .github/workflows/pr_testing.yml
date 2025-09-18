@@ -1,37 +1,49 @@
 name: On Pull Request Opened
 
 on:
-    pull_request:
-        branches:
-            - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
-    deploy:
-        runs-on: ubuntu-latest
+  test_deploy_ctfd_web:
+    runs-on: [self-hosted, ctfd-server-runner]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v3
+      - name: Deploy Challs to CTFd (for PR testing)
+        env:
+          ENV: "development"
+        run: |
+          echo "Deploying CTFd web application for PR testing on the self-hosted runner..."
+          cd ~/beectf-2025-qual
+          git stash
+          # Use the GitHub CLI to checkout the PR branch on the self-hosted runner
+          # Make sure gh CLI is installed on your self-hosted runner: https://cli.github.com/
+          gh pr checkout ${{ github.event.number }} -f
+          chmod +x .script/find_directory_and_install_or_sync.sh
+          # This script should handle CTFd specific updates for testing
+          ENV=${{ env.ENV }} .script/find_directory_and_install_or_sync.sh # Pass ENV to your script
+          # Add any CTFd specific commands here for testing environment
 
-            - name: Deploy Challs' docker and Challs to CTFd
-              uses: appleboy/ssh-action@master
-              env:
-                  ENV: "development"
-              with:
-                  envs: ENV
-                  host: ${{ secrets.SSH_HOST_SOAL }}
-                  username: ubuntu
-                  port: 22
-                  password : ${{ secrets.SSH_PASSWORD_CHALL }}
-                  key: ${{ secrets.SSH_PRIVATE_KEY_SOAL }}
-                  script: |
-                        export PATH=~/.local/bin/:$PATH
-                        REPO_NAME=$(basename ${{ github.repository }})
-                        cd ~/$REPO_NAME || { echo "Repository not found"; exit 1; }
-                        git stash
-                        git fetch origin pull/${{ github.event.number }}/head:pr-${{ github.event.number }}
-                        git checkout pr-${{ github.event.number }}
-                        chmod +x .script/find_src_and_execute.sh
-                        .script/find_src_and_execute.sh
-                        chmod +x .script/find_directory_and_install_or_sync.sh
-                        .script/find_directory_and_install_or_sync.sh
+  test_deploy_challs_docker:
+    needs: test_deploy_ctfd_web
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Challs' Docker if exist (for PR testing)
+        uses: appleboy/ssh-action@master
+        env:
+          ENV: "development"
+        with:
+          envs: ENV
+          host: ${{ secrets.SSH_HOST_SOAL }}
+          username: ${{ secrets.SSH_USERNAME_SOAL }}
+          port: ${{ secrets.SSH_PORT_SOAL }}
+          password: ${{ secrets.SSH_PASSPHRASE_SOAL }}
+          script: |
+            cd ~/beectf-2025-qual
+            git stash
+            gh pr checkout ${{ github.event.number }}
+            chmod +x .script/find_src_and_execute.sh
+            .script/find_src_and_execute.sh
