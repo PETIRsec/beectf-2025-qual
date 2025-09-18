@@ -5,7 +5,7 @@ description: |-
 
   author: red_mito
 
-connection_info: nc  5959
+connection_info: nc 31.97.187.222 5959
 
 ##### DON'T CHANGE
 value: 500
