@@ -1,35 +1,46 @@
 name: Deploy Challs
 
 on:
-    push:
-        branches:
-            - main
-    workflow_dispatch:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
 
 jobs:
-    deploy:
-        runs-on: ubuntu-latest
+  deploy_ctfd_web:
+    runs-on: [self-hosted, ctfd-server-runner]
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-        steps:
-            - name: Checkout Repository
-              uses: actions/checkout@v3
+      - name: Deploy CTFd Web Application Updates
+        run: |
+          echo "Deploying CTFd web application updates on the self-hosted runner..."
+          cd /home/ctfd/beectf-2025-qual # Assuming this repo is cloned here on the self-hosted runner
+          git stash
+          git checkout main
+          git pull
+          chmod +x .script/find_directory_and_install_or_sync.sh
+          # This script should handle CTFd specific updates (e.g., database migrations, theme updates, plugin installs)
+          .script/find_directory_and_install_or_sync.sh
+          # Add any CTFd specific commands here, e.g., restarting CTFd service
+          # sudo systemctl restart ctfd # Example, adjust as per your CTFd setup
 
-            - name: Deploy Challs docker and Challs to CTFd
-              uses: appleboy/ssh-action@master
-              with:
-                    host: ${{ secrets.SSH_HOST_CHALL }}
-                    username: ubuntu
-                    port: 22
-                    password: ${{ secrets.SSH_PASSWORD_CHALL }}
-                    key: ${{ secrets.SSH_PRIVATE_KEY_CHALL }}
-                    script: |
-                        export PATH=~/.local/bin/:$PATH
-                        REPO_NAME=$(basename ${{ github.repository }})
-                        cd ~/$REPO_NAME
-                        git stash
-                        git checkout main
-                        git pull
-                        chmod +x .script/find_src_and_execute.sh
-                        .script/find_src_and_execute.sh
-                        chmod +x .script/find_directory_and_install_or_sync.sh
-                        .script/find_directory_and_install_or_sync.sh
+  deploy_challs_docker:
+    needs: deploy_ctfd_web
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy Challs' Docker
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_SOAL }}
+          username: ${{ secrets.SSH_USERNAME_SOAL }}
+          port: ${{ secrets.SSH_PORT_SOAL }}
+          password: ${{ secrets.SSH_PASSPHRASE_SOAL }}
+          script: |
+            cd ~/beectf-2025-qual
+            git stash
+            git checkout main
+            git pull
+            chmod +x .script/find_src_and_execute.sh
+            .script/find_src_and_execute.sh

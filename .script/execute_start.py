@@ -21,7 +21,7 @@ if last == now:
 
 print("Changes detected", flush=True)
 if os.path.exists(f"{path}/start.sh"):
-    os.system(f'chmod +x "{path}/start.sh"')
+    os.system(f'sed -i \'s/\r$//\' "{path}/start.sh" && chmod +x "{path}/start.sh"')
     errcode = os.system(f"cd \"{path}\" && ./start.sh")
     if errcode != 0:
         print("Error executing script", flush=True)
