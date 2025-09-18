@@ -81,4 +81,4 @@ Password: B33CTF4dm1n12340987!#@
     - Forensic
 
 
-Use the chall server IP () in the description of the chall for NC and web.
+Use the chall server IP (31.97.187.222) in the description of the chall for NC and web.

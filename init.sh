@@ -8,7 +8,7 @@ password_admin_ctfd="B33CTF4dm1n12340987!#@"
 initial_point="500"
 decay_point="30"
 flag_format="BEECTF{*}"
-ip_chall=""
+ip_chall="31.97.187.222"
 
 ### Example data
 # url_ctfd="http://47.129.222.162:8000/"
