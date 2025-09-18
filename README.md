@@ -1,20 +1,20 @@
 ## Information :
 
-Flag format: `{flag_format}`
+Flag format: `BEECTF{*}`
 
-Initial Point : {initial_point}
+Initial Point : 500
 
-Decay Point : {decay_point}
+Decay Point : 30
 
 Minimum Point : 100
 
 ### CTFD Server
 
-CTFd: [click here]({url_ctfd})
+CTFd: [click here]()
 
 ```
-Username: {username_admin_ctfd}
-Password: {password_admin_ctfd}
+Username: BeeCTFAdmin
+Password: B33CTF4dm1n12340987!#@
 ```
 
 ## How to submit your challenges
@@ -81,4 +81,4 @@ Password: {password_admin_ctfd}
     - Forensic
 
 
-Use the chall server IP ({ip_chall}) in the description of the chall for NC and web.
+Use the chall server IP () in the description of the chall for NC and web.
