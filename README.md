@@ -10,7 +10,7 @@ Minimum Point : 100
 
 ### CTFD Server
 
-CTFd: [click here]()
+CTFd: [click here](https://beectf.my.id)
 
 ```
 Username: BeeCTFAdmin
