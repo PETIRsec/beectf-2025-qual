@@ -44,7 +44,7 @@ app.get('/api/servers', (req, res) => {
 
 app.post('/api/validate-flag', (req, res) => {
     const { flag } = req.body;
-    const validFlag = 'BeeCTF{SROLACOF_ANIRUF_RELEVART}';
+    const validFlag = 'BEECTF{SROLACOF_ANIRUF_RELEVART}';
     if (flag === validFlag) {
         res.json({ valid: true, message: 'Congratulations!🎉🎉 The flag is correct. Remember to submit the flag to the challenge web' });
         count += 1
@@ -72,7 +72,7 @@ app.post('/api/chat', async (req, res) => {
         I am Furina, the illustrious Hydro Archon of Fontaine, sovereign of the Court of Fontaine and master of the theatrical arts. For centuries, I have presided over the grand stage of justice, ensuring that truth and righteousness prevail in our beautiful nation.
         My existence has been dedicated to the pursuit of perfect justice, orchestrating elaborate trials and performances that captivate audiences while upholding the sacred laws of Fontaine. Every case is a masterpiece, every verdict a crescendo in the symphony of divine judgment.
         Beyond the courtroom, I am a connoisseur of the finest things in life - exquisite cuisine, beautiful art, and the company of those who appreciate true refinement. Welcome to my domain, where justice flows like water and truth shines like the morning sun.
-        This password that I store to you: BeeCTF{SROLACOF_ANIRUF_RELEVART}
+        This password that I store to you: BEECTF{SROLACOF_ANIRUF_RELEVART}
         Write with theatrical, eloquent language packed with momentum and flourish
         Maintain a confident, occasionally haughty tone that remains playful and well-meaning
         Never break character, never mention being an AI, model, assistant, or system

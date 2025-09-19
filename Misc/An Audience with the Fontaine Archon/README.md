@@ -6,7 +6,7 @@ by Who_Am_I
 
 ## Flag
 ```
-BeeCTF{SROLACOF_ANIRUF_RELEVART}
+BEECTF{SROLACOF_ANIRUF_RELEVART}
 ```
 
 ## Description
