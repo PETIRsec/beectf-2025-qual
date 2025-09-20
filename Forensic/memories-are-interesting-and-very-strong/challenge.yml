@@ -25,6 +25,6 @@ flags:
 tags:
   - medium
 
-state: hidden
+state: visible
 
 version: "0.1"
