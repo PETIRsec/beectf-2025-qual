@@ -25,6 +25,6 @@ tags:
 files:
   - dist/confundo.pcap
 
-state: hidden
+state: visible
 
 version: "0.1"
