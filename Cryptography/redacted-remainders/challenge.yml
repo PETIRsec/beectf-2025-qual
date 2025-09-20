@@ -24,6 +24,6 @@ files:
   - dist/chall.py
   - dist/output.txt
 
-state: hidden
+state: visible
 
 version: "0.1"

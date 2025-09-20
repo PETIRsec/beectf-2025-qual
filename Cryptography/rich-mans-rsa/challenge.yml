@@ -25,6 +25,6 @@ tags:
 files:
   - dist/chall.py
 
-state: hidden
+state: visible
 
 version: "0.1"
