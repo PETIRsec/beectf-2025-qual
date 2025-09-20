@@ -29,6 +29,10 @@ const servers = {
     server5:{
         name: process.env.SERVER_5_NAME || 'Extra Server',
         apiKey: process.env.SERVER_5_API_KEY,
+    },
+    server6:{
+        name: process.env.SERVER_5_NAME || 'Extra Server',
+        apiKey: process.env.SERVER_5_API_KEY,
     }
 };
 
