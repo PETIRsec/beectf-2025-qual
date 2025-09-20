@@ -20,7 +20,7 @@ extra:
 ##### DON'T CHANGE
 
 flags:
-  - BEECTF{*}
+  - BEECTF{SROLACOF_ANIRUF_RELEVART}
 
 tags:
   - easy
