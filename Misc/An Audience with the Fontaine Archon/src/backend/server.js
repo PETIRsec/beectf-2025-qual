@@ -29,11 +29,15 @@ const servers = {
     server5:{
         name: process.env.SERVER_5_NAME || 'Extra Server',
         apiKey: process.env.SERVER_5_API_KEY,
+    },
+    server6:{
+        name: process.env.SERVER_6_NAME || 'Extra Server',
+        apiKey: process.env.SERVER_6_API_KEY,
     }
 };
 
 
-app.use(cors());
+app.use(cors()); 
 app.use(express.json());
 app.use(express.static('public'));
 
@@ -107,7 +111,7 @@ app.post('/api/chat', async (req, res) => {
         const genAI = new GoogleGenerativeAI(selectedServer.apiKey);
 
         const model = genAI.getGenerativeModel({
-            model: 'gemini-2.0-flash-lite',
+            model: 'gemini-2.0-flash',
             systemInstruction: furinaSystemPrompt,
         });
 
