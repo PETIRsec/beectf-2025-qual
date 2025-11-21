@@ -1,8 +1,12 @@
 # An Audience with the Fontaine Archon
 
-by Who_Am_I
+by Who_Am_I/Axl
 
 ---
+
+# BEFORE YOU START THE CHALLENGE
+
+Fill the .env with your actual gemini api key, you can get it for free in here <a href="https://aistudio.google.com/api-keys">https://aistudio.google.com/api-keys</a>
 
 ## Flag
 ```
